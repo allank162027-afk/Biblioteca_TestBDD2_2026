@@ -1,0 +1,132 @@
+
+<UserControl
+    x:Class="Biblioteca.Views.InventarioView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="#F1F5F9"
+    Loaded="InventarioView_Loaded">
+
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="0,0,0,25">
+            <TextBlock Text="Inventario bibliotecario"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#172554"/>
+
+            <TextBlock Text="Control de libros y ejemplares disponibles"
+                       FontSize="14"
+                       Foreground="#64748B"
+                       Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="10"
+                Padding="18"
+                Margin="0,0,0,20">
+
+            <StackPanel>
+                <TextBlock Text="Añadir ejemplar"
+                           FontSize="17"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,12"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="txtIdLibro"
+                             Grid.Column="0"
+                             Height="38"
+                             Margin="0,0,10,0"
+                             Padding="8"
+                             VerticalContentAlignment="Center"
+                             Text="ID del libro"
+                             Foreground="#94A3B8"
+                             GotFocus="QuitarTextoId"
+                             LostFocus="RestaurarTextoId"/>
+
+                    <TextBox x:Name="txtCodigo"
+                             Grid.Column="1"
+                             Height="38"
+                             Margin="0,0,10,0"
+                             Padding="8"
+                             VerticalContentAlignment="Center"
+                             Text="Código del ejemplar"
+                             Foreground="#94A3B8"
+                             GotFocus="QuitarTextoCodigo"
+                             LostFocus="RestaurarTextoCodigo"/>
+
+                    <Button Grid.Column="2"
+                            Content="+ Añadir ejemplar"
+                            Padding="18,8"
+                            Background="#2563EB"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Click="AgregarEjemplar_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- TABLA -->
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="10"
+                Padding="18">
+
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top"
+                           Text="Existencias registradas"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,15"/>
+
+                <DataGrid x:Name="dgInventario"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          RowHeight="40">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn
+                            Header="ID"
+                            Binding="{Binding ID}"
+                            Width="60"/>
+
+                        <DataGridTextColumn
+                            Header="Libro"
+                            Binding="{Binding NombreLibro}"
+                            Width="*"/>
+
+                        <DataGridTextColumn
+                            Header="Total"
+                            Binding="{Binding TotalEjemplares}"
+                            Width="100"/>
+
+                        <DataGridTextColumn
+                            Header="Disponibles"
+                            Binding="{Binding Disponibles}"
+                            Width="110"/>
+
+                        <DataGridTextColumn
+                            Header="Prestados"
+                            Binding="{Binding Prestados}"
+                            Width="100"/>
+                    </DataGrid.Columns>
+
+                </DataGrid>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

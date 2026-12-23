@@ -1,0 +1,23 @@
+# Compilación
+bin/
+obj/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+
+# Archivos temporales
+*.log
+*.tmp
+
+# NuGet
+packages/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
